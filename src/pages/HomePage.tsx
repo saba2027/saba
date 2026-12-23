@@ -14,6 +14,7 @@ import { AppLaunchButton } from '../components/AppLaunchButton';
 import { SafeImage } from '../components/SafeImage';
 import { PlatformPreview } from '../components/PlatformPreview';
 import { HudCorners } from '../components/HudCorners';
+import { useSoundEffects } from '../hooks/useSoundEffects';
 
 interface HomePageProps {
   onNavigate: (path: RoutePath) => void;
@@ -22,12 +23,14 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   const visorRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const { play } = useSoundEffects();
 
   const handleNav = (
     event: React.MouseEvent<HTMLAnchorElement>,
     path: RoutePath,
   ) => {
     event.preventDefault();
+    play('nav');
     onNavigate(path);
   };
 
@@ -119,6 +122,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <div
                 ref={visorRef}
+                onMouseEnter={() => play('hover')}
                 onMouseMove={handleVisorMove}
                 onMouseLeave={handleVisorLeave}
                 style={{

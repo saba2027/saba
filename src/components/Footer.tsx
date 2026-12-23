@@ -9,6 +9,7 @@ import {
 import { isSafeExternalUrl, type ThemePreference } from '../utils/siteLogic';
 import { SabaMark } from './SabaMark';
 import { ThemeToggle } from './ThemeToggle';
+import { SoundToggle } from './SoundToggle';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
@@ -185,6 +186,7 @@ export function Footer({ onNavigate, themePreference, onThemeChange }: FooterPro
             <span>آخر تحديث للسياسات: {SITE_CONFIG.policiesUpdatedAt}</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <SoundToggle variant="pill" />
             <PWAInstallButton />
             <ThemeToggle
               preference={themePreference}

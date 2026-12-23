@@ -15,6 +15,7 @@ import {
 import { SITE_CONFIG, type RoutePath } from '../config/siteConfig';
 import { SabaMark } from './SabaMark';
 import { HudCorners } from './HudCorners';
+import { useSoundEffects } from '../hooks/useSoundEffects';
 
 type PreviewTabId = 'rooms' | 'boards' | 'reactions' | 'privacy';
 type RoomBackdrop = 'obsidian' | 'quantum' | 'lab';
@@ -116,11 +117,13 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
   const [lastReaction, setLastReaction] = useState('اضغط على أي تفاعل لإطلاق هالة ضوئية');
   const [bursts, setBursts] = useState<BurstEffect[]>([]);
   const [burstCounter, setBurstCounter] = useState(0);
+  const { play } = useSoundEffects();
 
   const currentBackdrop = ROOM_BACKDROPS[roomBackdrop];
   const currentQuote = ART_QUOTES[quoteIdx];
 
   const handleReaction = (id: string, label: string, icon: string) => {
+    play('reaction');
     const nextId = burstCounter + 1;
     setBurstCounter(nextId);
     setCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
@@ -172,7 +175,10 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      if (tab.id !== activeTab) play('tab');
+                      setActiveTab(tab.id);
+                    }}
                     className={`relative flex min-h-14 flex-col items-start justify-center rounded-xl border px-3.5 py-2.5 text-right transition-all cursor-pointer sm:flex-row sm:items-center sm:justify-start sm:gap-2.5 sm:px-4 ${
                       isActive
                         ? 'border-[#8A680E]/60 bg-[#0F172A] text-[#F8FAFC] shadow-[0_10px_24px_-12px_rgba(15,23,42,0.5)] dark:border-[#F5D061]/70 dark:bg-gradient-to-l dark:from-[#F5D061] dark:to-[#D4AF37] dark:text-[#04070F] dark:shadow-[0_10px_24px_-10px_rgba(245,208,97,0.45)]'
@@ -343,7 +349,10 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                             <button
                               key={key}
                               type="button"
-                              onClick={() => setRoomBackdrop(key)}
+                              onClick={() => {
+                                if (key !== roomBackdrop) play('tab');
+                                setRoomBackdrop(key);
+                              }}
                               className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                                 roomBackdrop === key
                                   ? 'bg-[#F5D061] text-[#04070F]'
@@ -383,7 +392,10 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
-                            onClick={() => setQuoteIdx(0)}
+                            onClick={() => {
+                              if (quoteIdx !== 0) play('tab');
+                              setQuoteIdx(0);
+                            }}
                             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                               quoteIdx === 0
                                 ? 'bg-[#0F172A] text-white dark:bg-[#F5D061] dark:text-[#04070F]'
@@ -394,7 +406,10 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                           </button>
                           <button
                             type="button"
-                            onClick={() => setQuoteIdx(1)}
+                            onClick={() => {
+                              if (quoteIdx !== 1) play('tab');
+                              setQuoteIdx(1);
+                            }}
                             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                               quoteIdx === 1
                                 ? 'bg-[#0F172A] text-white dark:bg-[#F5D061] dark:text-[#04070F]'

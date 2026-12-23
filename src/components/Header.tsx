@@ -4,7 +4,9 @@ import { HEADER_NAV_ITEMS, SITE_CONFIG, type RoutePath } from '../config/siteCon
 import type { ThemePreference } from '../utils/siteLogic';
 import { SabaMark } from './SabaMark';
 import { ThemeToggle } from './ThemeToggle';
+import { SoundToggle } from './SoundToggle';
 import { AppLaunchButton } from './AppLaunchButton';
+import { useSoundEffects } from '../hooks/useSoundEffects';
 
 interface HeaderProps {
   currentPath: RoutePath;
@@ -21,6 +23,7 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { play } = useSoundEffects();
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
@@ -68,6 +71,9 @@ export function Header({
   ) => {
     event.preventDefault();
     setMobileMenuOpen(false);
+    if (path !== currentPath) {
+      play('nav');
+    }
     onNavigate(path);
   };
 
@@ -149,6 +155,7 @@ export function Header({
               className="!min-h-9 !rounded-lg !px-3.5 !py-1.5 !text-xs"
             />
           </div>
+          <SoundToggle variant="compact" />
           <ThemeToggle preference={themePreference} onChange={onThemeChange} variant="compact" />
           <button
             type="button"
@@ -206,8 +213,11 @@ export function Header({
               onNavigate={onNavigate}
               className="w-full"
             />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-slate-600 dark:text-slate-400">مظهر الموقع والصوت</p>
+              <SoundToggle variant="pill" />
+            </div>
             <div>
-              <p className="mb-2 text-xs text-slate-600 dark:text-slate-400">مظهر الموقع</p>
               <ThemeToggle
                 preference={themePreference}
                 onChange={onThemeChange}

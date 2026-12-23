@@ -4,6 +4,7 @@ import { SITE_CONFIG, type RoutePath } from '../config/siteConfig';
 import { isSafeExternalUrl } from '../utils/siteLogic';
 import { SabaMark } from './SabaMark';
 import { HudCorners } from './HudCorners';
+import { useSoundEffects } from '../hooks/useSoundEffects';
 
 interface AppLaunchButtonProps {
   label?: string;
@@ -21,6 +22,7 @@ export function AppLaunchButton({
 }: AppLaunchButtonProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const { play } = useSoundEffects();
 
   const hasAppUrl = isSafeExternalUrl(SITE_CONFIG.appUrl);
 
@@ -40,6 +42,8 @@ export function AppLaunchButton({
         href={SITE_CONFIG.appUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onMouseEnter={() => play('hover')}
+        onClick={() => play('launch')}
         className={`${BUTTON_CLASSES} ${className}`}
       >
         <span>{label}</span>
@@ -52,7 +56,11 @@ export function AppLaunchButton({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onMouseEnter={() => play('hover')}
+        onClick={() => {
+          play('launch');
+          setOpen(true);
+        }}
         className={`${BUTTON_CLASSES} cursor-pointer ${className}`}
       >
         <span>{label}</span>
