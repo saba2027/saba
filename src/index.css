@@ -1,0 +1,456 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+
+  --color-saba-gold: #D4AF37;
+  --color-saba-gold-bright: #F5D061;
+  --color-saba-gold-deep: #8A680E;
+  --color-saba-emerald: #059669;
+  --color-saba-emerald-bright: #10E5A0;
+  --color-saba-emerald-deep: #047857;
+  --color-saba-obsidian: #04070F;
+  --color-saba-surface: #080E1C;
+  --color-saba-lab: #EEF2F7;
+  --color-saba-ink: #0F172A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5D061;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.saba-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Neo-Sabaean Holographic Surfaces ===== */
+.saba-hud-panel {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 36px -18px rgba(15, 23, 42, 0.14);
+}
+
+.dark .saba-hud-panel {
+  background: rgba(8, 14, 28, 0.68);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  box-shadow:
+    0 20px 48px -24px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(248, 250, 252, 0.06);
+}
+
+.saba-hud-panel-emerald {
+  border-color: rgba(4, 120, 87, 0.22);
+}
+
+.dark .saba-hud-panel-emerald {
+  border-color: rgba(16, 229, 160, 0.22);
+}
+
+/* ===== Metallic Display Heading Gradient ===== */
+.saba-metallic-heading {
+  background: linear-gradient(255deg, #0F172A 0%, #0F172A 46%, #8A680E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .saba-metallic-heading {
+  background: linear-gradient(255deg, #FFFFFF 0%, #F8FAFC 38%, #F5D061 88%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== 3D Perspective Horizon Grid (GPU-only) ===== */
+@keyframes saba-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 64px, 0);
+  }
+}
+
+.saba-horizon-stage {
+  perspective: 920px;
+  overflow: hidden;
+}
+
+.saba-horizon-plane {
+  position: absolute;
+  inset: -40% -50% 0 -50%;
+  transform: rotateX(62deg);
+  transform-origin: center bottom;
+  opacity: 0.42;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 30%, rgba(0, 0, 0, 0.9) 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 30%, rgba(0, 0, 0, 0.9) 75%, transparent 100%);
+}
+
+.saba-horizon-lines {
+  position: absolute;
+  inset: -64px 0 0 0;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: saba-grid-drift 16s linear infinite;
+  will-change: transform;
+}
+
+.dark .saba-horizon-lines {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 229, 160, 0.11) 1px, transparent 1px);
+}
+
+/* ===== Subtle Lab Dot Matrix for Light Mode ===== */
+.saba-lab-matrix {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .saba-lab-matrix {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ===== Holographic Visor Sheen ===== */
+@keyframes saba-visor-sheen {
+  0% {
+    transform: translate3d(125%, -20%, 0) rotate(24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  42% {
+    transform: translate3d(-135%, 20%, 0) rotate(24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-135%, 20%, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+.saba-visor-sheen {
+  position: absolute;
+  inset: -40%;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 208, 97, 0.18) 45%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(16, 229, 160, 0.14) 58%,
+    transparent 100%
+  );
+  animation: saba-visor-sheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ===== Launch Button Hover Scan Beam ===== */
+@keyframes saba-cta-beam {
+  0% {
+    transform: translate3d(160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.saba-cta-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.saba-cta-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translate3d(160%, 0, 0) skewX(-22deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.saba-cta-scan:hover::after {
+  animation: saba-cta-beam 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== Hero Entrance Motion ===== */
+@keyframes saba-hero-rise {
+  0% {
+    opacity: 0.15;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.saba-hero-rise {
+  animation: saba-hero-rise 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== Cinematic Launch Screen Animations ===== */
+@keyframes saba-crown-enter {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 8px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes saba-progress-sweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes saba-orbit-cw {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes saba-orbit-ccw {
+  from {
+    transform: rotateZ(360deg);
+  }
+  to {
+    transform: rotateZ(0deg);
+  }
+}
+
+@keyframes saba-scan-line-y {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 420%, 0);
+    opacity: 0;
+  }
+}
+
+.saba-crown-animate {
+  animation: saba-crown-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.saba-progress-animate {
+  transform-origin: right center;
+  animation: saba-progress-sweep 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.saba-orbit-cw {
+  animation: saba-orbit-cw 6.5s linear infinite;
+  will-change: transform;
+}
+
+.saba-orbit-ccw {
+  animation: saba-orbit-ccw 8.5s linear infinite;
+  will-change: transform;
+}
+
+.saba-scan-beam {
+  animation: saba-scan-line-y 1.3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ===== Command Center Soundwaves & Reaction Burst ===== */
+@keyframes saba-wave-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.saba-wave-bar {
+  transform-origin: center bottom;
+  animation: saba-wave-pulse 1.25s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes saba-avatar-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.saba-avatar-ring {
+  animation: saba-avatar-ring 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes saba-reaction-burst {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.saba-burst-ring {
+  animation: saba-reaction-burst 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes saba-float-up {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -44px, 0) scale(1.18);
+    opacity: 0;
+  }
+}
+
+.saba-float-badge {
+  animation: saba-float-up 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* ===== Pulsing Quantum Dot ===== */
+@keyframes saba-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.saba-pulse-ring {
+  animation: saba-pulse-dot 1.9s ease-out infinite;
+}
+
+/* ===== Print Styles (Clean Legal Documents) ===== */
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  header,
+  footer,
+  .no-print,
+  .saba-horizon-stage,
+  .saba-visor-sheen {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  article {
+    max-width: 100% !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: #0F172A !important;
+  }
+
+  section {
+    break-inside: avoid;
+    border-color: #CBD5E1 !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="شعار مُلوك سَبَأ — شركة سبأ">
+  <rect width="512" height="512" rx="108" fill="#0B1120"/>
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="#131A26" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="6"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="10"/>
+  <path d="M256 96L286 134L256 172L226 134L256 96Z" fill="#10B981"/>
+  <circle cx="136" cy="186" r="20" fill="#D4AF37"/>
+  <circle cx="376" cy="186" r="20" fill="#D4AF37"/>
+  <path d="M136 214L188 274L256 176L324 274L376 214L356 334H156L136 214Z" fill="#D4AF37" fill-opacity="0.16" stroke="#D4AF37" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M256 244L282 278L256 312L230 278L256 244Z" fill="#059669"/>
+  <path d="M150 374H362" stroke="#D4AF37" stroke-width="20" stroke-linecap="round"/>
+  <path d="M194 408H318" stroke="#059669" stroke-width="15" stroke-linecap="round"/>
+</svg>
