@@ -2,5 +2,5 @@
   "name": "شركة سبأ — مُلوك سَبَأ",
   "description": "الموقع الرسمي لشركة سبأ وتطبيقها الرئيسي مُلوك سَبَأ: منصة عربية راقية للتواصل، الغرف الصوتية والصفوف الدراسية، اللوحات الفنية، والمنشورات مع سياسات الخصوصية والاستخدام وحذف الحساب.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

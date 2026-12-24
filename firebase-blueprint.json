@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile created via Google or Apple sign-in.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google or Apple profile.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address (private PII, owner/admin only).",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional https avatar URL from OAuth provider.",
+          "maxLength": 500
+        },
+        "providerId": {
+          "type": "string",
+          "enum": ["google.com", "apple.com"],
+          "description": "Authentication provider identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "providerId", "createdAt", "updatedAt"]
+    },
+    "TranslationRecord": {
+      "title": "TranslationRecord",
+      "description": "Private saved translation history record owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID matching parent path.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["instant", "document", "localization"],
+          "description": "Translation service mode used."
+        },
+        "sourceLang": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "targetLang": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "detectedLang": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "sourceText": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "translatedText": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "mode", "sourceLang", "targetLang", "detectedLang", "tone", "sourceText", "translatedText", "createdAt"]
+    },
+    "GlobalStat": {
+      "title": "GlobalStat",
+      "description": "Public aggregated site visit counter document (no PII).",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "integer",
+          "description": "Cumulative site visits across all sessions."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["totalVisits", "updatedAt"]
+    },
+    "CountryStat": {
+      "title": "CountryStat",
+      "description": "Public aggregated visit count per ISO-3166 country code (no PII).",
+      "type": "object",
+      "properties": {
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        },
+        "count": {
+          "type": "integer",
+          "description": "Cumulative visits from this country code."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["countryCode", "count", "updatedAt"]
+    },
+    "UserPattern": {
+      "title": "UserPattern",
+      "description": "Anonymous visitor behavior and preference pattern readable solely by the verified admin.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["mobile", "tablet", "desktop"]
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["dark", "light", "system"]
+        },
+        "accentPalette": {
+          "type": "string",
+          "enum": ["gold", "emerald", "neoBlue"]
+        },
+        "preferredLang": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "isAuthenticated": {
+          "type": "boolean"
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["none", "google.com", "apple.com"]
+        },
+        "lastPath": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "pageViews": {
+          "type": "integer"
+        },
+        "pagesVisited": {
+          "type": "array",
+          "description": "Bounded list of unique route paths visited in the session (max 15)."
+        },
+        "usedTranslation": {
+          "type": "boolean"
+        },
+        "translationCount": {
+          "type": "integer"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "countryCode",
+        "deviceType",
+        "themeMode",
+        "accentPalette",
+        "preferredLang",
+        "isAuthenticated",
+        "authProvider",
+        "lastPath",
+        "pageViews",
+        "pagesVisited",
+        "usedTranslation",
+        "translationCount",
+        "startedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by UID; readable by owner and verified Google admin."
+    },
+    "/users/{userId}/translations/{translationId}": {
+      "schema": { "$ref": "#/entities/TranslationRecord" },
+      "description": "Private AI translation history owned by each authenticated user."
+    },
+    "/stats/{statId}": {
+      "schema": { "$ref": "#/entities/GlobalStat" },
+      "description": "Public global visit counter (global doc only, non-PII)."
+    },
+    "/countryStats/{countryCode}": {
+      "schema": { "$ref": "#/entities/CountryStat" },
+      "description": "Public aggregated visit counts grouped by 2-letter ISO country code."
+    },
+    "/userPatterns/{sessionId}": {
+      "schema": { "$ref": "#/entities/UserPattern" },
+      "description": "Anonymous visitor usage patterns; write-validated per session, read/list/delete strictly restricted to verified Google admin."
+    }
+  }
+}

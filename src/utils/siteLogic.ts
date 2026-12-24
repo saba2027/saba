@@ -20,10 +20,13 @@ export interface ContactFormErrors {
 const VALID_ROUTES: readonly RoutePath[] = [
   '/',
   '/about',
+  '/translate',
+  '/visitors',
   '/privacy',
   '/terms',
   '/delete-account',
   '/contact',
+  '/admin',
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

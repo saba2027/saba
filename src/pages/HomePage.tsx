@@ -415,26 +415,38 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
                 {[
                   {
-                    path: '/privacy' as RoutePath,
+                    path: '/translate' as RoutePath,
                     code: '01',
+                    title: 'خدمات الترجمة الذكية',
+                    desc: 'ترجمة فورية للنصوص والمستندات وصياغة احترافية بالذكاء الاصطناعي.',
+                  },
+                  {
+                    path: '/visitors' as RoutePath,
+                    code: '02',
+                    title: 'عدد الزوار وتوزيع الدول',
+                    desc: 'إحصائيات شفافية عامة لإجمالي الزيارات والدول المتصلة.',
+                  },
+                  {
+                    path: '/privacy' as RoutePath,
+                    code: '03',
                     title: 'سياسة الخصوصية',
                     desc: 'كيف تُجمع بياناتك وتُحمى وتُدار حقوقك.',
                   },
                   {
                     path: '/terms' as RoutePath,
-                    code: '02',
+                    code: '04',
                     title: 'شروط الاستخدام وميثاق الغرف والصفوف',
                     desc: 'ضوابط الاستخدام وآداب الغرف الصوتية والصفوف الدراسية.',
                   },
                   {
                     path: '/delete-account' as RoutePath,
-                    code: '03',
+                    code: '05',
                     title: 'حذف الحساب والبيانات',
                     desc: 'خطوات الحذف من داخل التطبيق أو بالبريد الرسمي.',
                   },
                   {
                     path: '/contact' as RoutePath,
-                    code: '04',
+                    code: '06',
                     title: 'الدعم الرسمي والمساعدة',
                     desc: 'المراسلة المباشرة والأسئلة الشائعة القابلة للبحث.',
                   },

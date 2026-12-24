@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { LogOut, Menu, Shield, UserRound, X } from 'lucide-react';
 import { HEADER_NAV_ITEMS, SITE_CONFIG, type RoutePath } from '../config/siteConfig';
 import type { ThemePreference } from '../utils/siteLogic';
 import { SabaMark } from './SabaMark';
@@ -8,6 +8,7 @@ import { SoundToggle } from './SoundToggle';
 import { AccentPaletteToggle } from './AccentPaletteToggle';
 import { AppLaunchButton } from './AppLaunchButton';
 import { useSoundEffects } from '../hooks/useSoundEffects';
+import { useAuth } from '../hooks/useAuth';
 
 interface HeaderProps {
   currentPath: RoutePath;
@@ -23,9 +24,12 @@ export function Header({
   onThemeChange,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { play } = useSoundEffects();
+  const { user, isAdmin, openAuthModal, signOutUser } = useAuth();
   const navRef = useRef<HTMLElement>(null);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
     left: 0,
@@ -35,7 +39,18 @@ export function Header({
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setAccountMenuOpen(false);
   }, [currentPath]);
+
+  useEffect(() => {
+    const handleOutside = (event: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(event.target as Node)) {
+        setAccountMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -114,7 +129,7 @@ export function Header({
         <nav
           ref={navRef}
           aria-label="التنقل الرئيسي"
-          className="relative hidden md:flex items-center gap-5 lg:gap-7 py-2"
+          className="relative hidden md:flex items-center gap-4 lg:gap-5 py-2"
         >
           {HEADER_NAV_ITEMS.map((item) => {
             const isActive = currentPath === item.path;
@@ -153,15 +168,82 @@ export function Header({
           )}
         </nav>
 
-        {/* Zone 3: Palette switcher + Sound + Theme + compact launch + mobile drawer trigger */}
+        {/* Zone 3: Account + Palette switcher + Sound + Theme + mobile drawer trigger */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <div className="hidden xl:block">
-            <AppLaunchButton
-              label="إطلاق المنصة"
-              onNavigate={onNavigate}
-              className="!min-h-9 !rounded-lg !px-3.5 !py-1.5 !text-xs"
-            />
-          </div>
+          {/* Account / Sign-in (Google & Apple) */}
+          {user ? (
+            <div ref={accountMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setAccountMenuOpen((prev) => !prev)}
+                aria-expanded={accountMenuOpen}
+                aria-label="قائمة الحساب"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-900/12 bg-white/75 px-2.5 text-xs font-semibold text-[#0F172A] backdrop-blur-md transition-colors hover:border-[color:var(--holo-primary)] dark:border-[color:var(--holo-border)] dark:bg-[#080E1C]/85 dark:text-[#F8FAFC] cursor-pointer"
+              >
+                {user.photoURL && user.photoURL.startsWith('https://') ? (
+                  <img
+                    src={user.photoURL}
+                    alt=""
+                    className="h-6 w-6 rounded-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+                <span className="hidden max-w-[6.5rem] truncate lg:inline">
+                  {user.displayName || 'حسابي'}
+                </span>
+              </button>
+
+              {accountMenuOpen && (
+                <div className="saba-hud-panel absolute left-0 top-12 z-50 w-56 rounded-xl p-2 text-right shadow-xl">
+                  <div className="border-b border-slate-900/10 px-3 py-2 dark:border-white/10">
+                    <p className="truncate font-display text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      {user.displayName || 'مستخدم سبأ'}
+                    </p>
+                    <p className="truncate text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
+                      {user.email}
+                    </p>
+                  </div>
+                  {isAdmin && (
+                    <a
+                      href="/admin"
+                      onClick={(e) => {
+                        setAccountMenuOpen(false);
+                        handleLinkClick(e, '/admin');
+                      }}
+                      className="mt-1 flex min-h-10 items-center gap-2 rounded-lg px-3 text-xs font-bold text-[#0F172A] transition-colors hover:bg-slate-900/5 dark:text-[#F8FAFC] dark:hover:bg-white/10"
+                    >
+                      <Shield className="h-4 w-4" style={{ color: 'var(--holo-primary)' }} aria-hidden="true" />
+                      <span>لوحة إدارة المشرف</span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      void signOutUser();
+                    }}
+                    className="mt-1 flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400 cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>تسجيل الخروج</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={openAuthModal}
+              aria-label="تسجيل الدخول أو إنشاء حساب"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-900/12 bg-white/75 px-3 text-xs font-bold text-[#0F172A] backdrop-blur-md transition-colors hover:border-[color:var(--holo-primary)] dark:border-[color:var(--holo-border)] dark:bg-[#080E1C]/85 dark:text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">دخول</span>
+            </button>
+          )}
+
           <div className="hidden md:flex">
             <AccentPaletteToggle variant="dots" />
           </div>
@@ -198,10 +280,24 @@ export function Header({
             {[
               ...HEADER_NAV_ITEMS,
               {
+                path: '/terms' as RoutePath,
+                label: 'شروط الاستخدام',
+                footerLabel: 'شروط الاستخدام وميثاق الغرف والصفوف',
+              },
+              {
                 path: '/delete-account' as RoutePath,
                 label: 'حذف الحساب والبيانات',
                 footerLabel: 'حذف الحساب والبيانات',
               },
+              ...(isAdmin
+                ? [
+                    {
+                      path: '/admin' as RoutePath,
+                      label: 'لوحة إدارة المشرف',
+                      footerLabel: 'لوحة إدارة المشرف',
+                    },
+                  ]
+                : []),
             ].map((item) => {
               const isActive = currentPath === item.path;
               return (

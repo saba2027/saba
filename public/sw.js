@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'saba-pwa-v6';
+const CACHE_VERSION = 'saba-pwa-v7';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -15,6 +15,8 @@ const PRECACHE_URLS = [
 const APP_ROUTES = [
   '/',
   '/about',
+  '/translate',
+  '/visitors',
   '/privacy',
   '/terms',
   '/delete-account',
@@ -58,6 +60,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+  // Never cache dynamic backend API endpoints
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
 
   // Navigation requests (SPA core routes): network-first, fallback to cached shell
   if (request.mode === 'navigate' || APP_ROUTES.includes(url.pathname)) {

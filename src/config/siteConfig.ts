@@ -6,10 +6,13 @@
 export type RoutePath =
   | '/'
   | '/about'
+  | '/translate'
+  | '/visitors'
   | '/privacy'
   | '/terms'
   | '/delete-account'
-  | '/contact';
+  | '/contact'
+  | '/admin';
 
 export interface SocialLinks {
   x?: string;
@@ -59,7 +62,7 @@ export const SITE_CONFIG: SiteConfig = {
     'منصة عربية راقية تجمع التواصل الهادف، الغرف الصوتية والصفوف الدراسية، اللوحات الفنية، والمنشورات ضمن تجربة سريعة تحترم خصوصيتك.',
   appUrl: '',
   supportEmail: 'ipsf.cga@gmail.com',
-  policiesUpdatedAt: '23 ديسمبر 2026',
+  policiesUpdatedAt: '24 ديسمبر 2026',
   copyrightYear: 2026,
   socialLinks: {
     x: '',
@@ -84,9 +87,10 @@ export interface NavItem {
 
 export const HEADER_NAV_ITEMS: NavItem[] = [
   { path: '/', label: 'الرئيسية', footerLabel: 'الرئيسية' },
+  { path: '/translate', label: 'الترجمة', footerLabel: 'خدمات الترجمة الذكية' },
+  { path: '/visitors', label: 'الزوار', footerLabel: 'عدد الزوار والدول' },
   { path: '/about', label: 'عن سبأ', footerLabel: 'عن شركة سبأ' },
   { path: '/privacy', label: 'الخصوصية', footerLabel: 'سياسة الخصوصية' },
-  { path: '/terms', label: 'الشروط', footerLabel: 'شروط الاستخدام وميثاق الغرف والصفوف' },
   { path: '/contact', label: 'التواصل', footerLabel: 'الدعم والتواصل' },
 ];
 
@@ -107,6 +111,16 @@ export const ROUTE_META: Record<RoutePath, { title: string; description: string 
     description:
       'تعرّف على رؤية شركة سبأ ورسالتها في جمع الأصالة والوقار العربي والسبئي مع تقنيات تواصل حديثة وآمنة وسريعة في تطبيق مُلوك سَبَأ.',
   },
+  '/translate': {
+    title: 'خدمات الترجمة بالذكاء الاصطناعي | شركة سبأ',
+    description:
+      'ترجمة فورية ذكية، ترجمة مستندات ورسائل، وصياغة وتوطين احترافي متعدد اللغات بدعم الذكاء الاصطناعي من شركة سبأ.',
+  },
+  '/visitors': {
+    title: 'عدد الزوار وتوزيع الدول | شركة سبأ',
+    description:
+      'إحصاءات شفافة ومباشرة لإجمالي زيارات موقع شركة سبأ وتوزيع الزوار حسب الدولة دون جمع بيانات شخصية.',
+  },
   '/privacy': {
     title: 'سياسة الخصوصية | شركة سبأ — مُلوك سَبَأ',
     description:
@@ -126,6 +140,11 @@ export const ROUTE_META: Record<RoutePath, { title: string; description: string 
     title: 'الدعم والتواصل | شركة سبأ — مُلوك سَبَأ',
     description:
       'تواصل مع فريق دعم شركة سبأ عبر البريد الرسمي ipsf.cga@gmail.com أو نموذج المراسلة، واطّلع على الأسئلة الشائعة حول مُلوك سَبَأ.',
+  },
+  '/admin': {
+    title: 'شركة سبأ — مُلوك سَبَأ | الغرف الصوتية والصفوف الدراسية',
+    description:
+      'الموقع الرسمي لشركة سبأ وتطبيقها الرئيسي مُلوك سَبَأ.',
   },
 };
 
