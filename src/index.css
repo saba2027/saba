@@ -65,6 +65,117 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== Dynamic Holographic Accent Palettes ===== */
+:root,
+:root[data-accent="gold"] {
+  --holo-primary: #8A680E;
+  --holo-primary-mid: #B48613;
+  --holo-secondary: #047857;
+  --holo-glow-1: rgba(212, 175, 55, 0.14);
+  --holo-glow-2: rgba(5, 150, 105, 0.11);
+  --holo-glow-strong-1: rgba(245, 208, 97, 0.24);
+  --holo-glow-strong-2: rgba(16, 229, 160, 0.2);
+  --holo-grid-1: rgba(138, 104, 14, 0.11);
+  --holo-grid-2: rgba(4, 120, 87, 0.1);
+  --holo-dot: rgba(15, 23, 42, 0.075);
+  --holo-border: rgba(138, 104, 14, 0.22);
+  --holo-border-sec: rgba(4, 120, 87, 0.24);
+  --holo-sheen-1: rgba(245, 208, 97, 0.18);
+  --holo-sheen-2: rgba(16, 229, 160, 0.14);
+  --holo-shadow: rgba(212, 175, 55, 0.42);
+}
+
+.dark,
+.dark[data-accent="gold"] {
+  --holo-primary: #F5D061;
+  --holo-primary-mid: #D4AF37;
+  --holo-secondary: #10E5A0;
+  --holo-glow-1: rgba(245, 208, 97, 0.16);
+  --holo-glow-2: rgba(16, 229, 160, 0.13);
+  --holo-glow-strong-1: rgba(245, 208, 97, 0.26);
+  --holo-glow-strong-2: rgba(16, 229, 160, 0.22);
+  --holo-grid-1: rgba(212, 175, 55, 0.14);
+  --holo-grid-2: rgba(16, 229, 160, 0.12);
+  --holo-dot: rgba(212, 175, 55, 0.09);
+  --holo-border: rgba(245, 208, 97, 0.22);
+  --holo-border-sec: rgba(16, 229, 160, 0.24);
+  --holo-sheen-1: rgba(245, 208, 97, 0.2);
+  --holo-sheen-2: rgba(16, 229, 160, 0.16);
+  --holo-shadow: rgba(245, 208, 97, 0.45);
+}
+
+:root[data-accent="emerald"] {
+  --holo-primary: #047857;
+  --holo-primary-mid: #059669;
+  --holo-secondary: #0369A1;
+  --holo-glow-1: rgba(5, 150, 105, 0.15);
+  --holo-glow-2: rgba(14, 165, 233, 0.11);
+  --holo-glow-strong-1: rgba(16, 229, 160, 0.25);
+  --holo-glow-strong-2: rgba(56, 189, 248, 0.2);
+  --holo-grid-1: rgba(4, 120, 87, 0.12);
+  --holo-grid-2: rgba(3, 105, 161, 0.1);
+  --holo-dot: rgba(4, 120, 87, 0.09);
+  --holo-border: rgba(4, 120, 87, 0.26);
+  --holo-border-sec: rgba(3, 105, 161, 0.24);
+  --holo-sheen-1: rgba(16, 229, 160, 0.2);
+  --holo-sheen-2: rgba(56, 189, 248, 0.16);
+  --holo-shadow: rgba(16, 229, 160, 0.42);
+}
+
+.dark[data-accent="emerald"] {
+  --holo-primary: #10E5A0;
+  --holo-primary-mid: #059669;
+  --holo-secondary: #38BDF8;
+  --holo-glow-1: rgba(16, 229, 160, 0.17);
+  --holo-glow-2: rgba(56, 189, 248, 0.13);
+  --holo-glow-strong-1: rgba(16, 229, 160, 0.28);
+  --holo-glow-strong-2: rgba(56, 189, 248, 0.22);
+  --holo-grid-1: rgba(16, 229, 160, 0.15);
+  --holo-grid-2: rgba(56, 189, 248, 0.12);
+  --holo-dot: rgba(16, 229, 160, 0.1);
+  --holo-border: rgba(16, 229, 160, 0.25);
+  --holo-border-sec: rgba(56, 189, 248, 0.24);
+  --holo-sheen-1: rgba(16, 229, 160, 0.22);
+  --holo-sheen-2: rgba(56, 189, 248, 0.18);
+  --holo-shadow: rgba(16, 229, 160, 0.45);
+}
+
+:root[data-accent="neoBlue"] {
+  --holo-primary: #0369A1;
+  --holo-primary-mid: #0EA5E9;
+  --holo-secondary: #4338CA;
+  --holo-glow-1: rgba(14, 165, 233, 0.15);
+  --holo-glow-2: rgba(99, 102, 241, 0.12);
+  --holo-glow-strong-1: rgba(56, 189, 248, 0.26);
+  --holo-glow-strong-2: rgba(129, 140, 248, 0.22);
+  --holo-grid-1: rgba(3, 105, 161, 0.12);
+  --holo-grid-2: rgba(67, 56, 202, 0.1);
+  --holo-dot: rgba(3, 105, 161, 0.09);
+  --holo-border: rgba(3, 105, 161, 0.26);
+  --holo-border-sec: rgba(67, 56, 202, 0.24);
+  --holo-sheen-1: rgba(56, 189, 248, 0.2);
+  --holo-sheen-2: rgba(129, 140, 248, 0.18);
+  --holo-shadow: rgba(56, 189, 248, 0.42);
+}
+
+.dark[data-accent="neoBlue"] {
+  --holo-primary: #38BDF8;
+  --holo-primary-mid: #0EA5E9;
+  --holo-secondary: #818CF8;
+  --holo-glow-1: rgba(56, 189, 248, 0.18);
+  --holo-glow-2: rgba(129, 140, 248, 0.15);
+  --holo-glow-strong-1: rgba(56, 189, 248, 0.28);
+  --holo-glow-strong-2: rgba(129, 140, 248, 0.24);
+  --holo-grid-1: rgba(56, 189, 248, 0.16);
+  --holo-grid-2: rgba(129, 140, 248, 0.13);
+  --holo-dot: rgba(56, 189, 248, 0.1);
+  --holo-border: rgba(56, 189, 248, 0.28);
+  --holo-border-sec: rgba(129, 140, 248, 0.25);
+  --holo-sheen-1: rgba(56, 189, 248, 0.24);
+  --holo-sheen-2: rgba(129, 140, 248, 0.2);
+  --holo-shadow: rgba(56, 189, 248, 0.48);
+}
+
 /* ===== Neo-Sabaean Holographic Surfaces ===== */
 .saba-hud-panel {
   background: rgba(255, 255, 255, 0.78);
@@ -72,37 +183,83 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 12px 36px -18px rgba(15, 23, 42, 0.14);
+  transition: border-color 260ms ease, box-shadow 260ms ease;
 }
 
 .dark .saba-hud-panel {
   background: rgba(8, 14, 28, 0.68);
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  border: 1px solid var(--holo-border);
   box-shadow:
     0 20px 48px -24px rgba(0, 0, 0, 0.75),
     inset 0 1px 0 rgba(248, 250, 252, 0.06);
 }
 
 .saba-hud-panel-emerald {
-  border-color: rgba(4, 120, 87, 0.22);
+  border-color: var(--holo-border-sec);
 }
 
 .dark .saba-hud-panel-emerald {
-  border-color: rgba(16, 229, 160, 0.22);
+  border-color: var(--holo-border-sec);
 }
 
 /* ===== Metallic Display Heading Gradient ===== */
 .saba-metallic-heading {
-  background: linear-gradient(255deg, #0F172A 0%, #0F172A 46%, #8A680E 100%);
+  background: linear-gradient(255deg, #0F172A 0%, #0F172A 46%, var(--holo-primary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .dark .saba-metallic-heading {
-  background: linear-gradient(255deg, #FFFFFF 0%, #F8FAFC 38%, #F5D061 88%, #D4AF37 100%);
+  background: linear-gradient(255deg, #FFFFFF 0%, #F8FAFC 38%, var(--holo-primary) 88%, var(--holo-primary-mid) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ===== Dynamic Ambient Volumetric Glows ===== */
+.saba-ambient-glow-1 {
+  background: radial-gradient(ellipse, var(--holo-glow-1), transparent 65%);
+}
+
+.saba-ambient-glow-2 {
+  background: radial-gradient(ellipse, var(--holo-glow-2), transparent 65%);
+}
+
+.saba-hero-glow-bg {
+  background:
+    radial-gradient(ellipse at 60% 38%, var(--holo-glow-1), transparent 58%),
+    radial-gradient(ellipse at 25% 65%, var(--holo-glow-2), transparent 55%);
+}
+
+.saba-visor-halo {
+  background:
+    radial-gradient(ellipse at top right, var(--holo-glow-strong-1), transparent 58%),
+    radial-gradient(ellipse at bottom left, var(--holo-glow-strong-2), transparent 58%);
+}
+
+.saba-cta-holo {
+  border-color: var(--holo-border);
+  background: linear-gradient(270deg, #0F172A 0%, #131E33 55%, #0B2320 100%);
+  color: #F8FAFC;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.55);
+}
+
+.saba-cta-holo:hover {
+  border-color: var(--holo-primary);
+  box-shadow: 0 12px 32px -10px var(--holo-shadow);
+}
+
+.dark .saba-cta-holo {
+  border-color: var(--holo-primary);
+  background: linear-gradient(270deg, var(--holo-primary-mid) 0%, var(--holo-primary) 50%, var(--holo-primary-mid) 100%);
+  color: #04070F;
+  box-shadow: 0 10px 30px -10px var(--holo-shadow);
+}
+
+.dark .saba-cta-holo:hover {
+  border-color: var(--holo-secondary);
+  box-shadow: 0 12px 36px -8px var(--holo-glow-strong-2);
 }
 
 /* ===== 3D Perspective Horizon Grid (GPU-only) ===== */
@@ -125,7 +282,7 @@
   inset: -40% -50% 0 -50%;
   transform: rotateX(62deg);
   transform-origin: center bottom;
-  opacity: 0.42;
+  opacity: 0.45;
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 30%, rgba(0, 0, 0, 0.9) 75%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 30%, rgba(0, 0, 0, 0.9) 75%, transparent 100%);
 }
@@ -134,27 +291,20 @@
   position: absolute;
   inset: -64px 0 0 0;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, var(--holo-grid-1) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--holo-grid-2) 1px, transparent 1px);
   background-size: 64px 64px;
   animation: saba-grid-drift 16s linear infinite;
   will-change: transform;
 }
 
-.dark .saba-horizon-lines {
-  background-image:
-    linear-gradient(to right, rgba(212, 175, 55, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 229, 160, 0.11) 1px, transparent 1px);
-}
-
-/* ===== Subtle Lab Dot Matrix for Light Mode ===== */
+/* ===== Subtle Lab Dot Matrix ===== */
 .saba-lab-matrix {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(var(--holo-dot) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .dark .saba-lab-matrix {
-  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -184,9 +334,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(245, 208, 97, 0.18) 45%,
+    var(--holo-sheen-1) 45%,
     rgba(255, 255, 255, 0.28) 50%,
-    rgba(16, 229, 160, 0.14) 58%,
+    var(--holo-sheen-2) 58%,
     transparent 100%
   );
   animation: saba-visor-sheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;

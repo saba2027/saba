@@ -4,6 +4,7 @@ import { BackToTop } from './components/BackToTop';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { LaunchScreen } from './components/LaunchScreen';
 import { SoundEffectsProvider } from './hooks/useSoundEffects';
+import { AccentPaletteProvider } from './hooks/useAccentPalette';
 import { useTheme } from './hooks/useTheme';
 import { useRouter } from './hooks/useRouter';
 import { HomePage } from './pages/HomePage';
@@ -37,35 +38,37 @@ export default function App() {
 
   return (
     <SoundEffectsProvider>
-      <div className="relative flex min-h-screen flex-col bg-[#EEF2F7] text-[#0F172A] dark:bg-[#04070F] dark:text-[#F8FAFC]">
-        {/* Fixed Neo-Sabaean ambient backdrop (GPU-only CSS, non-blocking) */}
-        <div
-          aria-hidden="true"
-          className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        >
-          <div className="saba-lab-matrix absolute inset-0 opacity-60 dark:opacity-50" />
-          <div className="absolute -top-48 right-1/4 h-[34rem] w-[42rem] rounded-full bg-[radial-gradient(ellipse,rgba(212,175,55,0.12),transparent_65%)] blur-3xl dark:bg-[radial-gradient(ellipse,rgba(245,208,97,0.14),transparent_65%)]" />
-          <div className="absolute top-1/3 -left-32 h-[30rem] w-[36rem] rounded-full bg-[radial-gradient(ellipse,rgba(5,150,105,0.1),transparent_65%)] blur-3xl dark:bg-[radial-gradient(ellipse,rgba(16,229,160,0.12),transparent_65%)]" />
-        </div>
+      <AccentPaletteProvider>
+        <div className="relative flex min-h-screen flex-col bg-[#EEF2F7] text-[#0F172A] dark:bg-[#04070F] dark:text-[#F8FAFC]">
+          {/* Fixed Neo-Sabaean ambient backdrop driven by active holographic palette */}
+          <div
+            aria-hidden="true"
+            className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden"
+          >
+            <div className="saba-lab-matrix absolute inset-0 opacity-65 dark:opacity-55" />
+            <div className="saba-ambient-glow-1 absolute -top-48 right-1/4 h-[36rem] w-[44rem] rounded-full blur-3xl transition-colors duration-300" />
+            <div className="saba-ambient-glow-2 absolute top-1/3 -left-32 h-[32rem] w-[38rem] rounded-full blur-3xl transition-colors duration-300" />
+          </div>
 
-        <LaunchScreen />
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <Header
-            currentPath={currentPath}
-            onNavigate={navigate}
-            themePreference={preference}
-            onThemeChange={setPreference}
-          />
-          <main className="flex-1">{renderPage()}</main>
-          <Footer
-            onNavigate={navigate}
-            themePreference={preference}
-            onThemeChange={setPreference}
-          />
+          <LaunchScreen />
+          <div className="relative z-10 flex min-h-screen flex-col">
+            <Header
+              currentPath={currentPath}
+              onNavigate={navigate}
+              themePreference={preference}
+              onThemeChange={setPreference}
+            />
+            <main className="flex-1">{renderPage()}</main>
+            <Footer
+              onNavigate={navigate}
+              themePreference={preference}
+              onThemeChange={setPreference}
+            />
+          </div>
+          <BackToTop />
+          <OfflineIndicator />
         </div>
-        <BackToTop />
-        <OfflineIndicator />
-      </div>
+      </AccentPaletteProvider>
     </SoundEffectsProvider>
   );
 }

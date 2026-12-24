@@ -54,13 +54,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="relative">
       {/* ===== Hero Section with 3D Perspective Horizon Grid ===== */}
-      <section className="relative overflow-x-clip border-b border-slate-900/10 dark:border-[#F5D061]/15">
+      <section
+        style={{ borderBottomColor: 'var(--holo-border)' }}
+        className="relative overflow-x-clip border-b border-slate-900/10"
+      >
         {/* 3D Perspective Grid & Volumetric Glow */}
         <div
           aria-hidden="true"
           className="saba-horizon-stage no-print pointer-events-none absolute inset-0"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_38%,rgba(212,175,55,0.14),transparent_58%),radial-gradient(ellipse_at_25%_65%,rgba(5,150,105,0.11),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_60%_38%,rgba(245,208,97,0.18),transparent_56%),radial-gradient(ellipse_at_25%_65%,rgba(16,229,160,0.14),transparent_54%)]" />
+          <div className="saba-hero-glow-bg absolute inset-0" />
           <div className="saba-horizon-plane">
             <div className="saba-horizon-lines" />
           </div>
@@ -72,14 +75,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {/* Hero Copy */}
             <div className="saba-hero-rise lg:col-span-5">
               {/* HUD Tech Kicker Badge */}
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#047857]/30 bg-white/75 px-3.5 py-1.5 backdrop-blur-md dark:border-[#10E5A0]/35 dark:bg-[#080E1C]/80">
+              <div
+                style={{ borderColor: 'var(--holo-border-sec)' }}
+                className="inline-flex items-center gap-2.5 rounded-full border bg-white/75 px-3.5 py-1.5 backdrop-blur-md dark:bg-[#080E1C]/80"
+              >
                 <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="saba-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#059669] opacity-75 dark:bg-[#10E5A0]" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#047857] dark:bg-[#10E5A0]" />
+                  <span
+                    style={{ backgroundColor: 'var(--holo-secondary)' }}
+                    className="saba-pulse-ring absolute inline-flex h-full w-full rounded-full opacity-75"
+                  />
+                  <span
+                    style={{ backgroundColor: 'var(--holo-secondary)' }}
+                    className="relative inline-flex h-2.5 w-2.5 rounded-full"
+                  />
                 </span>
                 <span
                   dir="ltr"
-                  className="saba-tabular font-display text-[11px] font-bold tracking-[0.14em] text-[#047857] dark:text-[#10E5A0]"
+                  style={{ color: 'var(--holo-secondary)' }}
+                  className="saba-tabular font-display text-[11px] font-bold tracking-[0.14em]"
                 >
                   SABA.CORP //
                 </span>
@@ -117,7 +130,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="relative lg:col-span-7">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-5 rounded-[2rem] bg-[radial-gradient(ellipse_at_top_right,rgba(245,208,97,0.24),transparent_58%),radial-gradient(ellipse_at_bottom_left,rgba(16,229,160,0.2),transparent_58%)] blur-2xl"
+                className="saba-visor-halo pointer-events-none absolute -inset-5 rounded-[2rem] blur-2xl"
               />
 
               <div
@@ -158,16 +171,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <div aria-hidden="true" className="saba-visor-sheen" />
 
                     {/* 3 Floating Holographic Corner Badges (desktop/tablet) */}
-                    <div className="pointer-events-none absolute right-3.5 top-3.5 hidden items-center gap-2 rounded-lg border border-[#F5D061]/45 bg-[#04070F]/72 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md sm:flex">
-                      <Radio className="h-3.5 w-3.5 text-[#F5D061]" aria-hidden="true" />
+                    <div
+                      style={{ borderColor: 'var(--holo-border)' }}
+                      className="pointer-events-none absolute right-3.5 top-3.5 hidden items-center gap-2 rounded-lg border bg-[#04070F]/72 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md sm:flex"
+                    >
+                      <Radio style={{ color: 'var(--holo-primary)' }} className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>المجالس الحية</span>
                     </div>
                     <div className="pointer-events-none absolute bottom-3.5 right-3.5 hidden items-center gap-2 rounded-lg border border-white/25 bg-[#04070F]/72 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md sm:flex">
-                      <Palette className="h-3.5 w-3.5 text-[#F5D061]" aria-hidden="true" />
+                      <Palette style={{ color: 'var(--holo-primary)' }} className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>اللوحات الفنية</span>
                     </div>
-                    <div className="pointer-events-none absolute bottom-3.5 left-3.5 hidden items-center gap-2 rounded-lg border border-[#10E5A0]/45 bg-[#04070F]/72 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md sm:flex">
-                      <Lock className="h-3.5 w-3.5 text-[#10E5A0]" aria-hidden="true" />
+                    <div
+                      style={{ borderColor: 'var(--holo-border-sec)' }}
+                      className="pointer-events-none absolute bottom-3.5 left-3.5 hidden items-center gap-2 rounded-lg border bg-[#04070F]/72 px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] backdrop-blur-md sm:flex"
+                    >
+                      <Lock style={{ color: 'var(--holo-secondary)' }} className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>أمان مشفّر</span>
                     </div>
                   </div>
@@ -176,12 +195,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <span className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                       منصة عرض هولوغرافية · إرث سبأ بتقنية الغد
                     </span>
-                    <span className="text-xs font-medium text-[#047857] sm:hidden dark:text-[#10E5A0]">
+                    <span
+                      style={{ color: 'var(--holo-secondary)' }}
+                      className="text-xs font-medium sm:hidden"
+                    >
                       المجالس الحية · اللوحات الفنية · أمان مشفّر
                     </span>
                     <span
                       dir="ltr"
-                      className="saba-tabular hidden text-[11px] font-semibold tracking-[0.14em] text-[#8A680E] sm:inline dark:text-[#F5D061]"
+                      style={{ color: 'var(--holo-primary)' }}
+                      className="saba-tabular hidden text-[11px] font-semibold tracking-[0.14em] sm:inline"
                     >
                       VISOR // 2090
                     </span>
@@ -203,7 +226,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
           className="border-t border-slate-900/10 py-14 sm:py-20 dark:border-white/10"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#047857] dark:text-[#10E5A0]">
+            <p
+              style={{ color: 'var(--holo-secondary)' }}
+              className="text-xs font-semibold"
+            >
               ركائز منصة {SITE_CONFIG.appName}
             </p>
             <h2
@@ -229,7 +255,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 />
               </div>
               <div className="p-6 sm:p-8">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#8A680E] dark:text-[#F5D061]">
+                <div
+                  style={{ color: 'var(--holo-primary)' }}
+                  className="flex items-center gap-2 text-xs font-semibold"
+                >
                   <Mic className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>01 · الغرف الصوتية والصفوف الدراسية</span>
                 </div>
@@ -256,7 +285,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 />
               </div>
               <div className="p-6 sm:p-7">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#047857] dark:text-[#10E5A0]">
+                <div
+                  style={{ color: 'var(--holo-secondary)' }}
+                  className="flex items-center gap-2 text-xs font-semibold"
+                >
                   <Palette className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>02 · اللوحات الفنية</span>
                 </div>
@@ -273,7 +305,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <article className="saba-hud-panel saba-hud-panel-emerald relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-8 lg:col-span-6">
               <HudCorners tone="emerald" size="sm" />
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#047857] dark:text-[#10E5A0]">
+                <div
+                  style={{ color: 'var(--holo-secondary)' }}
+                  className="flex items-center gap-2 text-xs font-semibold"
+                >
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>03 · خزنة الخصوصية والأمان</span>
                 </div>
@@ -288,7 +323,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <a
                   href="/privacy"
                   onClick={(e) => handleNav(e, '/privacy')}
-                  className="inline-flex items-center gap-1.5 text-[#8A680E] hover:underline dark:text-[#F5D061]"
+                  style={{ color: 'var(--holo-primary)' }}
+                  className="inline-flex items-center gap-1.5 hover:underline"
                 >
                   <span>بروتوكول الخصوصية</span>
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -307,7 +343,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <article className="saba-hud-panel relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-8 lg:col-span-6">
               <HudCorners tone="gold" size="sm" />
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#8A680E] dark:text-[#F5D061]">
+                <div
+                  style={{ color: 'var(--holo-primary)' }}
+                  className="flex items-center gap-2 text-xs font-semibold"
+                >
                   <Zap className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>04 · سرعة التطبيق (PWA)</span>
                 </div>
@@ -322,7 +361,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <a
                   href="/about"
                   onClick={(e) => handleNav(e, '/about')}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#047857] hover:underline dark:text-[#10E5A0]"
+                  style={{ color: 'var(--holo-secondary)' }}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
                 >
                   <span>تعرّف أكثر على {SITE_CONFIG.companyName}</span>
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -343,7 +383,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="lg:col-span-5">
                 <p
                   dir="ltr"
-                  className="saba-tabular text-xs font-bold tracking-[0.14em] text-[#047857] dark:text-[#10E5A0]"
+                  style={{ color: 'var(--holo-secondary)' }}
+                  className="saba-tabular text-xs font-bold tracking-[0.14em]"
                 >
                   TRUST VAULT // ACCESS
                 </p>
@@ -358,7 +399,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </p>
                 <a
                   href={`mailto:${SITE_CONFIG.supportEmail}`}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg border border-[#8A680E]/30 bg-white/70 px-3.5 py-2 text-sm font-semibold text-[#8A680E] transition-colors hover:border-[#8A680E] dark:border-[#F5D061]/30 dark:bg-[#04070F]/70 dark:text-[#F5D061] dark:hover:border-[#F5D061]"
+                  style={{
+                    borderColor: 'var(--holo-border)',
+                    color: 'var(--holo-primary)',
+                  }}
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg border bg-white/70 px-3.5 py-2 text-sm font-semibold transition-opacity hover:opacity-85 dark:bg-[#04070F]/70"
                 >
                   <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="saba-tabular" dir="ltr">

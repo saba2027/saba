@@ -13,7 +13,7 @@ interface AppLaunchButtonProps {
 }
 
 const BUTTON_CLASSES =
-  'saba-cta-scan inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#8A680E]/50 bg-gradient-to-l from-[#0F172A] via-[#131E33] to-[#0B2320] px-6 py-3 text-sm font-bold text-[#F8FAFC] shadow-[0_10px_28px_-12px_rgba(15,23,42,0.55)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-[0_12px_32px_-10px_rgba(212,175,55,0.42)] dark:border-[#F5D061]/65 dark:from-[#D4AF37] dark:via-[#F5D061] dark:to-[#D4AF37] dark:text-[#04070F] dark:shadow-[0_10px_30px_-10px_rgba(245,208,97,0.45)] dark:hover:border-[#10E5A0] dark:hover:shadow-[0_12px_36px_-8px_rgba(16,229,160,0.38)] whitespace-nowrap shrink-0';
+  'saba-cta-scan saba-cta-holo inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-6 py-3 text-sm font-bold transition-[transform,box-shadow,border-color,background] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0';
 
 export function AppLaunchButton({
   label = `إطلاق منصة ${SITE_CONFIG.appName}`,
@@ -143,7 +143,7 @@ export function AppLaunchButton({
                     setOpen(false);
                     onNavigate('/contact');
                   }}
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0F172A] px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition-colors hover:bg-[#1E293B] dark:bg-[#F5D061] dark:text-[#04070F] dark:hover:bg-[#D4AF37] cursor-pointer"
+                  className="saba-cta-holo inline-flex min-h-10 items-center justify-center rounded-lg border px-4 py-2 text-sm font-semibold transition-all cursor-pointer"
                 >
                   الذهاب إلى صفحة التواصل
                 </button>

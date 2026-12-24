@@ -72,8 +72,15 @@
           } else {
             document.documentElement.classList.remove('dark');
           }
+          var accent = localStorage.getItem('saba-accent-palette');
+          if (accent === 'emerald' || accent === 'neoBlue' || accent === 'gold') {
+            document.documentElement.dataset.accent = accent;
+          } else {
+            document.documentElement.dataset.accent = 'gold';
+          }
         } catch (e) {
           document.documentElement.classList.add('dark');
+          document.documentElement.dataset.accent = 'gold';
         }
       })();
     </script>

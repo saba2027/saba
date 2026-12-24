@@ -69,13 +69,13 @@ const SPEAKERS = [
 ];
 
 const WAVE_BARS = [
-  { h: 20, delay: '0ms', color: 'bg-[#10E5A0]' },
-  { h: 32, delay: '140ms', color: 'bg-[#F5D061]' },
-  { h: 24, delay: '260ms', color: 'bg-[#10E5A0]' },
-  { h: 36, delay: '80ms', color: 'bg-[#F5D061]' },
-  { h: 18, delay: '340ms', color: 'bg-[#10E5A0]' },
-  { h: 30, delay: '200ms', color: 'bg-[#F5D061]' },
-  { h: 22, delay: '40ms', color: 'bg-[#10E5A0]' },
+  { h: 20, delay: '0ms', tone: 'secondary' as const },
+  { h: 32, delay: '140ms', tone: 'primary' as const },
+  { h: 24, delay: '260ms', tone: 'secondary' as const },
+  { h: 36, delay: '80ms', tone: 'primary' as const },
+  { h: 18, delay: '340ms', tone: 'secondary' as const },
+  { h: 30, delay: '200ms', tone: 'primary' as const },
+  { h: 22, delay: '40ms', tone: 'secondary' as const },
 ];
 
 const ART_QUOTES = [
@@ -145,8 +145,15 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Right column: Command Center intro + holographic tab selector */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#047857] dark:text-[#10E5A0]">
-              <span className="h-2 w-2 rounded-full bg-[#047857] dark:bg-[#10E5A0]" aria-hidden="true" />
+            <div
+              style={{ color: 'var(--holo-secondary)' }}
+              className="inline-flex items-center gap-2 text-xs font-bold"
+            >
+              <span
+                style={{ backgroundColor: 'var(--holo-secondary)' }}
+                className="h-2 w-2 rounded-full"
+                aria-hidden="true"
+              />
               <span>مركز القيادة التفاعلي</span>
             </div>
 
@@ -181,8 +188,8 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                     }}
                     className={`relative flex min-h-14 flex-col items-start justify-center rounded-xl border px-3.5 py-2.5 text-right transition-all cursor-pointer sm:flex-row sm:items-center sm:justify-start sm:gap-2.5 sm:px-4 ${
                       isActive
-                        ? 'border-[#8A680E]/60 bg-[#0F172A] text-[#F8FAFC] shadow-[0_10px_24px_-12px_rgba(15,23,42,0.5)] dark:border-[#F5D061]/70 dark:bg-gradient-to-l dark:from-[#F5D061] dark:to-[#D4AF37] dark:text-[#04070F] dark:shadow-[0_10px_24px_-10px_rgba(245,208,97,0.45)]'
-                        : 'border-slate-900/10 bg-white/75 text-slate-700 hover:border-[#8A680E]/45 hover:text-[#0F172A] dark:border-white/10 dark:bg-[#04070F]/70 dark:text-slate-200 dark:hover:border-[#10E5A0]/50 dark:hover:text-white'
+                        ? 'saba-cta-holo'
+                        : 'border-slate-900/10 bg-white/75 text-slate-700 hover:border-[color:var(--holo-border)] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#04070F]/70 dark:text-slate-200 dark:hover:text-white'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -207,18 +214,22 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
               {/* Soft dual energy glow */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-[2.75rem] bg-[radial-gradient(ellipse_at_top_right,rgba(245,208,97,0.22),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(16,229,160,0.2),transparent_60%)] blur-2xl"
+                className="saba-visor-halo pointer-events-none absolute -inset-4 rounded-[2.75rem] blur-2xl"
               />
 
               <div
                 role="tabpanel"
-                className="relative overflow-hidden rounded-[2.4rem] border border-[#F5D061]/35 bg-[#04070F] p-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]"
+                style={{ borderColor: 'var(--holo-border)' }}
+                className="relative overflow-hidden rounded-[2.4rem] border bg-[#04070F] p-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]"
               >
                 <HudCorners tone="emerald" size="sm" inset="sm" />
 
                 {/* Visor status notch */}
                 <div className="mx-auto mb-2 flex h-1.5 w-24 items-center justify-center gap-1 rounded-full bg-white/10" aria-hidden="true">
-                  <span className="h-1 w-8 rounded-full bg-[#10E5A0]/60" />
+                  <span
+                    style={{ backgroundColor: 'var(--holo-secondary)' }}
+                    className="h-1 w-8 rounded-full opacity-75"
+                  />
                 </div>
 
                 {/* Inner Screen */}
@@ -231,7 +242,10 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                         {SITE_CONFIG.appName}
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-[#047857] dark:text-[#10E5A0]">
+                    <span
+                      style={{ color: 'var(--holo-secondary)' }}
+                      className="text-[11px] font-semibold"
+                    >
                       {TABS.find((t) => t.id === activeTab)?.label}
                     </span>
                   </div>
@@ -259,8 +273,12 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                                 style={{
                                   height: `${bar.h * 0.65}px`,
                                   animationDelay: bar.delay,
+                                  backgroundColor:
+                                    bar.tone === 'primary'
+                                      ? 'var(--holo-primary)'
+                                      : 'var(--holo-secondary)',
                                 }}
-                                className={`saba-wave-bar w-1 rounded-full ${bar.color}`}
+                                className="saba-wave-bar w-1 rounded-full"
                               />
                             ))}
                           </div>
@@ -335,8 +353,12 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                               style={{
                                 height: `${bar.h * 0.55}px`,
                                 animationDelay: `${(idx * 90) % 500}ms`,
+                                backgroundColor:
+                                  bar.tone === 'primary'
+                                    ? 'var(--holo-primary)'
+                                    : 'var(--holo-secondary)',
                               }}
-                              className={`saba-wave-bar w-1 rounded-full ${bar.color}`}
+                              className="saba-wave-bar w-1 rounded-full"
                             />
                           ))}
                         </div>
@@ -353,9 +375,17 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                                 if (key !== roomBackdrop) play('tab');
                                 setRoomBackdrop(key);
                               }}
+                              style={
+                                roomBackdrop === key
+                                  ? {
+                                      backgroundColor: 'var(--holo-primary)',
+                                      color: '#04070F',
+                                    }
+                                  : undefined
+                              }
                               className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                                 roomBackdrop === key
-                                  ? 'bg-[#F5D061] text-[#04070F]'
+                                  ? ''
                                   : 'bg-black/20 hover:bg-black/30'
                               }`}
                             >
@@ -545,7 +575,7 @@ export function PlatformPreview({ onNavigate }: PlatformPreviewProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate('/privacy')}
-                        className="saba-cta-scan mt-4 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#1E293B] dark:bg-[#F5D061] dark:text-[#04070F] cursor-pointer"
+                        className="saba-cta-scan saba-cta-holo mt-4 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-bold transition-all cursor-pointer"
                       >
                         <span>فتح خزنة الخصوصية الكاملة</span>
                         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

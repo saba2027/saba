@@ -62,12 +62,18 @@ export function LaunchScreen() {
       <div className="saba-lab-matrix pointer-events-none absolute inset-0 opacity-60" />
 
       {/* Volumetric ambient glow */}
-      <div className="pointer-events-none absolute h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.18),transparent_62%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(245,208,97,0.22),transparent_62%)]" />
-      <div className="pointer-events-none absolute h-[20rem] w-[20rem] translate-x-16 translate-y-12 rounded-full bg-[radial-gradient(circle,rgba(5,150,105,0.16),transparent_62%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(16,229,160,0.2),transparent_62%)]" />
+      <div className="saba-ambient-glow-1 pointer-events-none absolute h-[26rem] w-[26rem] rounded-full blur-2xl" />
+      <div className="saba-ambient-glow-2 pointer-events-none absolute h-[20rem] w-[20rem] translate-x-16 translate-y-12 rounded-full blur-2xl" />
 
       {/* Thin horizontal scan beam */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="saba-scan-beam h-24 w-full bg-gradient-to-b from-transparent via-[#10E5A0]/12 to-transparent dark:via-[#10E5A0]/16" />
+        <div
+          style={{
+            background:
+              'linear-gradient(to bottom, transparent, var(--holo-glow-2), transparent)',
+          }}
+          className="saba-scan-beam h-24 w-full"
+        />
       </div>
 
       {/* Central orbital emblem */}
@@ -88,17 +94,17 @@ export function LaunchScreen() {
               strokeDasharray="68 24 18 24"
               strokeLinecap="round"
             />
-            <circle cx="90" cy="10" r="3.5" fill="#F5D061" />
+            <circle cx="90" cy="10" r="3.5" style={{ fill: 'var(--holo-primary)' }} />
             <defs>
               <linearGradient id="sabaGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F5D061" stopOpacity="0.95" />
-                <stop offset="55%" stopColor="#D4AF37" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#F5D061" stopOpacity="0.85" />
+                <stop offset="0%" style={{ stopColor: 'var(--holo-primary)', stopOpacity: 0.95 }} />
+                <stop offset="55%" style={{ stopColor: 'var(--holo-primary-mid)', stopOpacity: 0.25 }} />
+                <stop offset="100%" style={{ stopColor: 'var(--holo-primary)', stopOpacity: 0.85 }} />
               </linearGradient>
             </defs>
           </svg>
 
-          {/* Inner counter-rotating emerald orbital ring */}
+          {/* Inner counter-rotating secondary orbital ring */}
           <svg
             viewBox="0 0 180 180"
             className="saba-orbit-ccw absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)]"
@@ -113,12 +119,12 @@ export function LaunchScreen() {
               strokeDasharray="44 36 14 36"
               strokeLinecap="round"
             />
-            <circle cx="166" cy="90" r="3" fill="#10E5A0" />
+            <circle cx="166" cy="90" r="3" style={{ fill: 'var(--holo-secondary)' }} />
             <defs>
               <linearGradient id="sabaEmeraldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#10E5A0" stopOpacity="0.9" />
-                <stop offset="60%" stopColor="#059669" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#10E5A0" stopOpacity="0.85" />
+                <stop offset="0%" style={{ stopColor: 'var(--holo-secondary)', stopOpacity: 0.9 }} />
+                <stop offset="60%" style={{ stopColor: 'var(--holo-secondary)', stopOpacity: 0.2 }} />
+                <stop offset="100%" style={{ stopColor: 'var(--holo-secondary)', stopOpacity: 0.85 }} />
               </linearGradient>
             </defs>
           </svg>
@@ -136,9 +142,15 @@ export function LaunchScreen() {
           SABA.CORP // 2090
         </p>
 
-        {/* Gold-emerald thin progress beam */}
+        {/* Dynamic thin progress beam */}
         <div className="mt-6 h-0.5 w-52 overflow-hidden rounded-full bg-slate-900/12 dark:bg-white/12">
-          <div className="saba-progress-animate h-full w-full rounded-full bg-gradient-to-l from-[#F5D061] via-[#D4AF37] to-[#10E5A0]" />
+          <div
+            style={{
+              background:
+                'linear-gradient(to left, var(--holo-primary), var(--holo-primary-mid), var(--holo-secondary))',
+            }}
+            className="saba-progress-animate h-full w-full rounded-full"
+          />
         </div>
 
         {/* Status telemetry readout */}

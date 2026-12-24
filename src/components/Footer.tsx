@@ -54,7 +54,10 @@ export function Footer({ onNavigate, themePreference, onThemeChange }: FooterPro
   const { phone, address, commercialRegistration } = SITE_CONFIG.optionalDetails;
 
   return (
-    <footer className="mt-20 border-t border-slate-900/10 bg-white/80 backdrop-blur-xl dark:border-[#F5D061]/20 dark:bg-[#080E1C]/88">
+    <footer
+      style={{ borderTopColor: 'var(--holo-border)' }}
+      className="mt-20 border-t border-slate-900/10 bg-white/80 backdrop-blur-xl dark:bg-[#080E1C]/88"
+    >
       <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand summary */}

@@ -29,7 +29,7 @@ export function ThemeToggle({ preference, onChange, variant = 'compact' }: Theme
   if (variant === 'segmented') {
     return (
       <div
-        className="inline-flex items-center gap-1 rounded-lg border border-slate-900/12 bg-white/80 p-1 backdrop-blur-md dark:border-[#F5D061]/20 dark:bg-[#04070F]/85"
+        className="inline-flex items-center gap-1 rounded-lg border border-slate-900/12 bg-white/80 p-1 backdrop-blur-md dark:border-[color:var(--holo-border)] dark:bg-[#04070F]/85"
         role="group"
         aria-label="اختيار مظهر الموقع"
       >
@@ -43,7 +43,7 @@ export function ThemeToggle({ preference, onChange, variant = 'compact' }: Theme
               aria-pressed={active}
               className={`inline-flex min-h-9 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#0F172A] text-[#F8FAFC] dark:bg-[#F5D061] dark:text-[#04070F]'
+                  ? 'bg-[#0F172A] text-[#F8FAFC] dark:bg-[color:var(--holo-primary)] dark:text-[#04070F]'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
@@ -66,7 +66,7 @@ export function ThemeToggle({ preference, onChange, variant = 'compact' }: Theme
       onClick={() => onChange(next)}
       aria-label={`${current.label} — اضغط للتبديل إلى ${nextOpt.label}`}
       title={`المظهر الحالي: ${current.shortLabel} (اضغط للتبديل)`}
-      className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-slate-900/12 bg-white/75 px-3 text-xs font-medium text-[#0F172A] backdrop-blur-md transition-colors hover:border-[#8A680E]/50 hover:text-[#8A680E] dark:border-[#F5D061]/22 dark:bg-[#080E1C]/85 dark:text-[#F8FAFC] dark:hover:border-[#F5D061]/60 dark:hover:text-[#F5D061] whitespace-nowrap shrink-0 cursor-pointer"
+      className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-slate-900/12 bg-white/75 px-3 text-xs font-medium text-[#0F172A] backdrop-blur-md transition-colors hover:border-[color:var(--holo-primary)] hover:text-[color:var(--holo-primary)] dark:border-[color:var(--holo-border)] dark:bg-[#080E1C]/85 dark:text-[#F8FAFC] dark:hover:border-[color:var(--holo-primary)] dark:hover:text-[color:var(--holo-primary)] whitespace-nowrap shrink-0 cursor-pointer"
     >
       <ThemeIcon value={preference} className="h-4 w-4 shrink-0" />
       <span className="hidden sm:inline">{current.shortLabel}</span>
